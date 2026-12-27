@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aiden ko</title>
+<meta name="description" content="Aiden Ko is a freshman at Stanford studying computer science, a researcher and a cellist.">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f7f5'/%3E%3Cpath fill='%23dd2a1b' d='M12 0h20v19H12z'/%3E%3Cpath fill='%231149ab' d='M0 19h12v13H0z'/%3E%3Cpath fill='%23f8c800' d='M24 19h8v13h-8z'/%3E%3Cpath fill='%23111' d='M10 0h4v32h-4zM0 17h32v4H0zM22 19h3v13h-3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f7f7f5;--ink:#111;--soft:#55554f;--red:#dd2a1b;--blue:#1149ab;--yellow:#f8c800;--grey:#dededa}
+:root[data-theme=dark]{color-scheme:dark;--paper:#121212;--ink:#efefec;--soft:#a9a9a3;--red:#e63a2a;--blue:#2459cc;--yellow:#f3c300;--grey:#2a2a2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#121212;--ink:#efefec;--soft:#a9a9a3;--red:#e63a2a;--blue:#2459cc;--yellow:#f3c300;--grey:#2a2a2a}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{color:var(--ink);font:400 19px/1.45 Jost,"Century Gothic",sans-serif;position:relative;overflow-x:hidden;touch-action:pan-y;text-transform:lowercase}
+#art{position:absolute;left:0;top:0;z-index:-1;display:block}
+#art .red{fill:var(--red)}#art .blue{fill:var(--blue)}#art .yellow{fill:var(--yellow)}#art .grey{fill:var(--grey)}
+#art .bar,#art .post{fill:var(--ink)}#art .string{fill:none;stroke:var(--ink)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.pl,.br,.vl{position:absolute;pointer-events:none;width:1px}
+
+/* Words take the left 80% of the page; the four strings run down the right. */
+.row{display:grid;grid-template-columns:25% 50% 25%;width:80%}
+.row>*{padding:0 28px 0 32px}
+header{position:relative;height:100svh;min-height:600px;display:grid;grid-template-rows:76px 1fr}
+nav{display:grid;grid-template-columns:repeat(4,1fr);width:80%;padding-bottom:6px}
+nav>*{text-transform:inherit;position:relative;display:flex;align-items:center;padding:0 0 0 32px;font:500 19px/1 Jost,sans-serif;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer;transition:background-color .12s,color .12s}
+nav>:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-4.5px;top:0;bottom:0;width:9px;background:var(--ink)}
+nav>:nth-child(1):hover{background:var(--yellow);color:#111}
+nav>:nth-child(2):hover{background:var(--red);color:#fff}
+nav>:nth-child(3):hover{background:var(--blue);color:#fff}
+nav>:focus-visible{outline-offset:-8px}
+#theme svg{width:32px;height:32px;display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=dark] #theme svg{transform:rotate(180deg)}
+.comp{position:relative}
+h1{display:grid;grid-template-rows:1fr 1fr;font-size:min(33.4vw - 28px,max(250px,57svh - 92px));font-weight:500;line-height:.8;letter-spacing:-.035em}
+.line{position:relative;display:flex;align-items:center;padding-left:28px}
+.line b{font-weight:inherit;white-space:nowrap;position:relative;top:.045em}
+#last b{margin-left:-.043em}
+.hint{position:absolute;padding:20px 14px 0 24px;font:500 19px/1.2 Jost,sans-serif;letter-spacing:0;transition:opacity .5s}
+.hint svg{display:block;width:34px;height:14px;margin-top:9px;fill:none;stroke:currentColor;stroke-width:2.5}
+.played .hint{opacity:0}
+@media(prefers-reduced-motion:reduce){.hint{display:none}}
+
+section{position:relative;padding:64px 0 72px}
+h2{font-size:clamp(24px,2.9vw,48px);font-weight:500;line-height:1;letter-spacing:-.015em}
+h3{font-size:27px;font-weight:500;line-height:1.15}
+.item+.item{margin-top:44px}
+.item p{margin-top:8px;text-wrap:pretty}
+.item .by{color:var(--soft);margin-top:2px}
+.row>.when{padding-top:5px;margin:0;color:var(--soft);line-height:1.25;font-size:17px;text-wrap:balance}
+.hi{font-size:clamp(34px,4vw,64px);font-weight:500;line-height:1;letter-spacing:-.02em;margin-bottom:26px}
+.story{font-size:21px}.story p+p:not(.hi+p){margin-top:16px}.story p{text-wrap:pretty}
+.now h3{font-size:19px;padding-top:4px;color:var(--soft);font-weight:400}
+.now ul{list-style:none;padding:0;font-size:21px;font-weight:500;line-height:1.2}.now li{margin-top:12px;text-wrap:balance}
+.awards{list-style:none}
+.awards li+li{margin-top:16px}.awards span{display:block;text-wrap:balance;color:var(--soft)}
+.reach{font-size:clamp(25px,2.35vw,38px);line-height:1.35;font-weight:500}
+.reach a{display:table}
+
+@media(min-width:861px){.m{display:none}}
+@media(max-width:860px){
+  body{font-size:18px}
+  .row{display:block}
+  .row>*{padding:0 18px}
+  .d{display:none}
+  header{grid-template-rows:58px auto 1fr;min-height:520px}
+  nav{grid-template-columns:1.4fr 1.05fr 1fr 50px}
+  nav>*{padding:0;justify-content:center;font-size:15px}
+  nav>:not(:last-child)::after{width:5px;right:-2.5px}
+  #theme svg{width:26px;height:26px}
+  section.band{padding-bottom:150px}
+  h1{grid-template-rows:auto auto;font-size:32.4vw}
+  .line{padding:.12em 0 .13em 12px}
+  .hint{padding:16px 8px 0 14px;font-size:18px}
+  section{padding:44px 0 52px}
+  h2{font-size:34px;margin-bottom:28px}.item+.item{margin-top:36px}
+  .row>.when{padding-top:4px}
+  .reach{font-size:25px}
+  #about h2{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%)}
+  .story,.now ul{font-size:19px}.now{margin-top:32px}
+}
+/* The theme switch opens as a circle from the button. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22 2a20 20 0 0 1 0 40z" fill="currentColor"/></svg></button></nav>
+  <h1>
+    <span class="line" id="first"><b>Aiden</b>
+      <i class="br" data-l="-1" data-r="4" data-w="14" style="top:0"></i>
+      <i class="pl gap" data-l="-5" data-r="0" data-c="grey" style="top:42%;height:58%"></i>
+      <i class="vl gap" data-p="-5" data-w="9" style="top:0;height:100%"></i>
+      <i class="br gap" data-l="-5" data-r="0" data-w="9" style="top:42%"></i>
+    </span>
+    <span class="line" id="last"><b>Ko</b>
+      <i class="br" data-l="-1" data-r="4" data-w="14" style="top:0"></i>
+      <i class="vl" data-p="-6" data-w="12" style="top:0;height:100%"></i>
+      <i class="pl" data-l="-6" data-r="-7" data-c="red" style="top:0;height:64%"></i>
+      <i class="br" data-l="-6" data-r="-7" data-w="12" style="top:64%"></i>
+      <i class="vl" data-p="-7" data-w="7" style="top:0;height:100%"></i>
+      <i class="pl" data-l="-7" data-r="0" data-c="blue" style="top:76%;height:24%"></i>
+      <i class="br" data-l="-7" data-r="4" data-w="9" style="top:76%"></i>
+      <i class="pl" data-l="1" data-r="3" data-c="yellow" style="top:0;height:76%"></i>
+    </span>
+  </h1>
+  <p class="hint d" id="hint">Pluck the strings<svg viewBox="0 0 34 14" aria-hidden="true"><path d="M0 7H32M26 1L32 7L26 13"/></svg></p>
+  <!-- Planes and bars name the lines they sit between: 0 to 3 are the strings, -1 and 4 the
+       page edges, -2, -3 and -4 the still lines at 20%, 60% and 40%, and -5 to -7 are
+       measured from the letters of the name. -->
+  <div class="comp m">
+  <p class="hint" style="left:20%;top:72%;width:40%">Pluck the strings<svg viewBox="0 0 34 14" aria-hidden="true"><path d="M0 7H32M26 1L32 7L26 13"/></svg></p>
+  <i class="pl m" data-l="-1" data-r="-3" data-c="blue" style="top:0;height:48%"></i>
+  <i class="pl m" data-l="-1" data-r="-2" data-c="red" style="top:72%;height:28%"></i>
+  <i class="pl m" data-l="-3" data-r="0" data-c="grey" style="top:48%;height:24%"></i>
+  <i class="pl m" data-l="1" data-r="4" data-c="yellow" style="top:22%;height:50%"></i>
+  <i class="vl m" data-x="0.6" data-w="9" style="top:0;height:100%"></i>
+  <i class="vl m" data-x="0.2" data-w="9" style="top:48%;height:52%"></i>
+  <i class="br m" data-l="-1" data-r="0" data-w="12" style="top:48%"></i>
+  <i class="br m" data-l="-1" data-r="4" data-w="9" style="top:72%"></i>
+  <i class="br m" data-l="0" data-r="4" data-w="9" style="top:22%"></i>
+  <i class="br " data-l="-1" data-r="4" data-w="12" style="top:0"></i>
+  </div>
+</header>
+
+<main>
+<section id="about" class="band">
+  <i class="br" data-l="-1" data-r="4" data-w="14" style="top:0"></i>
+  <div class="row"><h2>about</h2>
+    <div class="story"><p class="hi">Hi, I’m Aiden.</p>
+      <p>I’m a freshman at Stanford studying CS. I don’t know exactly what I’ll end up working on yet, but I’m constantly researching and building to find ways of ensuring that technology serves people responsibly.</p>
+      <p>I’m also a cellist of about 10 years, a big Manchester United fan, and forever trying to get better at Spanish.</p></div>
+    <div class="now"><h3>Thinking about</h3><ul><li>Robust evals for alignment</li><li>Agentic cybersecurity</li><li>Physical AI</li></ul></div></div>
+  <i class="pl d" data-l="-1" data-r="-2" data-c="yellow" style="top:48%;height:52%"></i>
+  <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:48%"></i>
+  <i class="pl d" data-l="-3" data-r="0" data-c="blue" style="bottom:0;height:46px"></i>
+  <i class="br d" data-l="-3" data-r="0" data-w="9" style="bottom:46px"></i>
+  <i class="pl" data-l="0" data-r="2" data-c="red" style="top:22%;height:26%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:22%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:48%"></i>
+  <i class="pl m" data-l="-2" data-r="0" data-c="red" style="bottom:0;height:96px"></i>
+  <i class="br m" data-l="-1" data-r="0" data-w="9" style="bottom:96px"></i>
+  <i class="vl m" data-x="0.2" data-w="9" style="bottom:0;height:96px"></i>
+  <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
+  <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
+</section>
+
+<section id="experience" class="band">
+  <i class="br" data-l="-1" data-r="4" data-w="14" style="top:0"></i>
+  <div class="row item"><h2>experience</h2>
+    <div><h3>Array Ventures</h3><p class="by">AI and platform intern</p><p>Built a pipeline that finds and scores early-stage founders, an app where investors approve the outreach, and a loop that learns from their decisions.</p></div>
+    <p class="when">Oct to Dec 2026</p></div>
+  <div class="row item"><span></span>
+    <div><h3>Wall Lab, Stanford</h3><p class="by">Research intern</p><p>Made autism diagnosis models that can decline to answer when they’re unsure, at a level clinicians set. Also led safety work and clinical review for an AI therapy game.</p></div>
+    <p class="when">Apr to Nov 2025</p></div>
+  <div class="row item"><span></span>
+    <div><h3>Center for Transformational Play, Carnegie Mellon</h3><p class="by">Research intern</p><p>Developed a model that recognizes emotion in faces, and the pipeline that fed it large image and video datasets.</p></div>
+    <p class="when">Jan to May 2024</p></div>
+  <i class="pl" data-l="2" data-r="4" data-c="blue" style="top:0;height:26%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:26%"></i>
+  <i class="pl d" data-l="-1" data-r="-2" data-c="red" style="top:56%;height:44%"></i>
+  <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:56%"></i>
+  <i class="pl m" data-l="-1" data-r="-3" data-c="yellow" style="bottom:0;height:96px"></i>
+  <i class="br m" data-l="-1" data-r="0" data-w="9" style="bottom:96px"></i>
+  <i class="vl m" data-x="0.6" data-w="9" style="bottom:0;height:96px"></i>
+  <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
+  <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
+</section>
+
+<section id="projects" class="band">
+  <i class="br" data-l="-1" data-r="4" data-w="10" style="top:0"></i>
+  <div class="row item"><h2>projects</h2>
+    <div><h3>Terragent</h3><p>A team of AI agents that plan, read satellite imagery and check each other’s work. It watches public data feeds, scores leads and automates outreach.</p></div>
+    <p class="when">2026<br>Best Overall, SpaceXSI Grok Bot Hackathon</p></div>
+  <div class="row item"><span></span>
+    <div><h3>Continual learning for low-resource language OCR</h3><p>Teaching a text-reading model new character styles without it forgetting the old ones.</p></div>
+    <p class="when">2025<br>Sole author</p></div>
+  <div class="row item"><span></span>
+    <div><h3>SilverLine</h3><p>An Android app that helps seniors learn and get through self-service kiosks.</p></div>
+    <p class="when">2025<br>100+ downloads</p></div>
+  <i class="pl" data-l="1" data-r="4" data-c="red" style="top:40%;height:24%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:40%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:64%"></i>
+  <i class="pl d" data-l="-1" data-r="-2" data-c="blue" style="top:66%;height:34%"></i>
+  <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:66%"></i>
+  <i class="pl m" data-l="-2" data-r="0" data-c="blue" style="bottom:0;height:96px"></i>
+  <i class="br m" data-l="-1" data-r="0" data-w="9" style="bottom:96px"></i>
+  <i class="vl m" data-x="0.2" data-w="9" style="bottom:0;height:96px"></i>
+  <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
+  <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
+</section>
+
+<section id="paper">
+  <i class="br" data-l="-1" data-r="4" data-w="7" style="top:0"></i>
+  <div class="row item"><h2>paper</h2>
+    <div><h3><a href="https://doi.org/10.1142/9789819824755_0009">Abstention and Threshold Identification for Uncertainty Management in Clinical Decision Tools</a></h3><p>A case study using human-in-the-loop pediatric autism classifiers. First author, with Kline, Dunlap, Surabhi, Azizian, Washington and Wall.</p></div>
+    <p class="when">2026<br>Pacific Symposium on Biocomputing</p></div>
+  <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
+  <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
+</section>
+
+<section id="awards" class="band">
+  <i class="br" data-l="-1" data-r="4" data-w="7" style="top:0"></i>
+  <div class="row"><h2>awards</h2>
+    <ul class="awards">
+      <li>Best Overall<span>SpaceXSI Grok Bot Hackathon, 2026</span></li>
+      <li>Best Use of Monid<span>Y Combinator x Naïve Autonomous Company Hackathon, 2026</span></li>
+      <li>Best Agent Communication Setup<span>Y Combinator Make Something Agents Want Hackathon, 2026</span></li>
+      <li>Gold Medal<span>Korea Science &amp; Engineering Fair International, 2025</span></li>
+      <li>Oral Presenter Finalist<span>National Junior Science &amp; Humanities Symposium, 2025</span></li>
+      <li>Gold<span>USA Computing Olympiad, 2024</span></li>
+    </ul></div>
+  <i class="pl" data-l="0" data-r="3" data-c="yellow" style="top:55%;height:45%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:55%"></i>
+  <i class="pl d" data-l="-3" data-r="0" data-c="red" style="top:0;height:55%"></i>
+  <i class="br d" data-l="-3" data-r="0" data-w="9" style="top:55%"></i>
+  <i class="pl d" data-l="-1" data-r="-2" data-c="grey" style="top:55%;height:45%"></i>
+  <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:55%"></i>
+  <i class="pl m" data-l="-1" data-r="-2" data-c="red" style="bottom:0;height:96px"></i>
+  <i class="br m" data-l="-1" data-r="0" data-w="9" style="bottom:96px"></i>
+  <i class="vl m" data-x="0.2" data-w="9" style="bottom:0;height:96px"></i>
+  <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
+  <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
+</section>
+
+<section id="contact">
+  <i class="br" data-l="-1" data-r="4" data-w="14" style="top:0"></i>
+  <div class="row"><h2>contact</h2>
+    <p class="reach"><a href="mailto:aidensko@stanford.edu">Email</a><a href="https://www.linkedin.com/in/aiden-ko">LinkedIn</a><a href="https://github.com/aaidenko">GitHub</a></p></div>
+  <i class="pl" data-l="3" data-r="4" data-c="red" style="top:0;height:100%"></i>
+  <i class="pl d" data-l="-3" data-r="0" data-c="blue" style="top:0;height:100%"></i>
+  <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
+  <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>[...r.querySelectorAll(s)], NS='http://www.w3.org/2000/svg', root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const art=document.createElementNS(NS,'svg');art.id='art';art.setAttribute('aria-hidden','true');document.body.prepend(art);
+const make=(tag,cls)=>{const e=document.createElementNS(NS,tag);e.setAttribute('class',cls);art.append(e);return e};
+const N=72; // points along each vibrating string
+let W=0,H=0,phone=false,planes=[],bars=[];
+// Thick to thin, like a cello's C, G, D and A. Thicker strings swing slower.
+const strings=[0,1,2,3].map(i=>({i,u:new Float32Array(N),v:new Float32Array(N),top:0,len:1,live:false,period:[.25,.21,.175,.145][i]}));
+
+function layout(){
+  W=root.clientWidth;H=document.body.offsetHeight;phone=innerWidth<=860;
+  art.setAttribute('width',W);art.setAttribute('height',H);art.replaceChildren();
+  const at=phone?[.80,.862,.914,.958]:[.80,.855,.905,.95],w=phone?[7,5,3.5,2.5]:[14,10,7,4];
+  const box=e=>{const p=e.parentElement;return{l:+e.dataset.l,r:+e.dataset.r,y:p.offsetTop+(p.offsetParent===document.body?0:p.offsetParent?.offsetTop||0)+e.offsetTop,h:e.offsetHeight}};
+  // Lines beside the name follow the letters, so the blocks always fill what is left over.
+  const right=id=>document.querySelector(id+' b').getBoundingClientRect().right/W;
+  const end=right('#first'),air=(phone?10:Math.max(30,W*.03))/W,gap=(.8-end-air)*W>110;
+  posts[4]=Math.abs(end+air-.6)<.04&&.6-end>.018?.6:end+air; // meets the menu's line when it is close to it
+  posts[5]=right('#last')+air;posts[6]=phone?.6:posts[5]+(.8-posts[5])*.48;
+  $('.gap').forEach(e=>e.style.display=gap?'':'none');
+  const hint=document.getElementById('hint'),last=document.getElementById('last');
+  hint.style.cssText=`left:${posts[6]*W}px;top:${last.offsetTop}px;width:${(.8-posts[6])*W}px`;
+  const seen=$('.pl,.br,.vl').filter(e=>e.offsetParent);
+  planes=seen.filter(e=>e.matches('.pl')).map(e=>({...box(e),e:make('path',e.dataset.c)}));
+  bars=seen.filter(e=>e.matches('.br')).map(e=>({...box(e),w:+e.dataset.w*(phone?.55:1),cap:(+e.dataset.cap||0)*(phone?.55:1),e:make('path','bar')}));
+  seen.filter(e=>e.matches('.vl')).forEach(e=>{const b=box(e),w=e.dataset.w*(phone?.55:1);make('path','post').setAttribute('d',`M${(e.dataset.p?posts[-e.dataset.p-1]:e.dataset.x)*W-w/2} ${b.y}h${w}v${b.h}h${-w}Z`)});
+  strings.forEach((s,i)=>{s.x=at[i]*W;s.w=w[i];s.e=make('path','string');s.e.setAttribute('stroke-width',s.w);s.u.fill(0);s.v.fill(0);s.live=false});
+  draw(true);
+}
+// How far string s is bent at page height y.
+function bend(s,y){if(!s.live)return 0;const k=(y-s.top)/s.len*(N-1);if(k<=0||k>=N-1)return 0;const i=k|0,f=k-i;return s.u[i]*(1-f)+s.u[i+1]*f}
+const posts=[0,.2,.6,.4,.8,.5,.65]; // -1 to -7
+const edge=(i,y)=>i<0?posts[-i-1]*W:i>3?W:strings[i].x+bend(strings[i],y);
+const isLive=i=>strings[i]?.live;
+function side(i,a,b){ // points down one edge of a plane
+  if(!isLive(i))return[[edge(i,a),a],[edge(i,b),b]];
+  const n=Math.max(2,Math.ceil((b-a)/14)),o=[];for(let k=0;k<=n;k++){const y=a+(b-a)*k/n;o.push([edge(i,y),y])}return o;
+}
+const path=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+function draw(all){
+  for(const p of planes)if(all||p.hot||isLive(p.l)||isLive(p.r)){p.hot=isLive(p.l)||isLive(p.r);p.e.setAttribute('d',path([...side(p.l,p.y,p.y+p.h),...side(p.r,p.y,p.y+p.h).reverse()])+'Z')}
+  for(const b of bars)if(all||b.hot||isLive(b.l)||isLive(b.r)){b.hot=isLive(b.l)||isLive(b.r);const x=edge(b.l,b.y)-b.cap,X=edge(b.r,b.y),y=b.y-b.w/2;b.e.setAttribute('d',`M${x} ${y}H${X}V${y+b.w}H${x}Z`)}
+  for(const s of strings)if(all||s.live||s.hot){s.hot=s.live;
+    const p=[[s.x,0]];if(s.live)for(let k=0;k<N;k++)p.push([s.x+s.u[k],s.top+s.len*k/(N-1)]);p.push([s.x,H]);s.e.setAttribute('d',path(p))}
+}
+
+// Vibration: the wave equation, stepped along each string with both ends held.
+let running=false,prev=0,held=null;
+function wake(){if(!running&&!still){running=true;prev=performance.now();requestAnimationFrame(tick)}}
+function step(s,dt){
+  const c=2*(N-1)/s.period,n=Math.max(1,Math.ceil(dt*c/.8)),h=dt/n,k=c*c*h,u=s.u,v=s.v,soft=1-Math.exp(-h*90),drag=Math.exp(-h*2.6);
+  for(let q=0;q<n;q++){
+    let a=0;for(let i=1;i<N-1;i++){const lap=u[i-1]-2*u[i]+u[i+1],m=(a+v[i+1])/2;a=v[i];v[i]=(v[i]+k*lap+(m-v[i])*soft)*drag}
+    for(let i=1;i<N-1;i++)u[i]+=v[i]*h;
+  }
+  let big=0;for(let i=0;i<N;i++)big=Math.max(big,Math.abs(u[i]));if(big<.12){let e=0;for(const x of v)e=Math.max(e,Math.abs(x));if(e<8){s.live=false;u.fill(0);v.fill(0)}}
+}
+function tick(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  for(const s of strings)if(s.live&&held?.s!==s)step(s,dt);
+  draw();if(strings.some(s=>s.live))requestAnimationFrame(tick);else{running=false;draw()}}
+function pull(s,y,d){ // bend the string to a point, the way a fingertip does
+  s.top=scrollY;s.len=innerHeight;const p=Math.max(.06,Math.min(.94,(y-s.top)/s.len))*(N-1);
+  for(let i=0;i<N;i++)s.u[i]=d*(i<p?i/p:(N-1-i)/(N-1-p));s.v.fill(0);s.live=true;wake();
+}
+const reach=()=>phone?10:26;
+let px=null;
+const played=()=>root.classList.add('played');
+addEventListener('pointerdown',e=>{px=e.clientX;if(still||e.target.closest('a,button'))return; // a tap plucks the nearest string
+  const s=strings.reduce((a,b)=>Math.abs(b.x-px)<Math.abs(a.x-px)?b:a);if(Math.abs(s.x-px)<16){pull(s,e.clientY+scrollY,reach());played()}});
+addEventListener('pointermove',e=>{
+  if(still)return;const x=e.clientX,y=e.clientY+scrollY;
+  if(held){const d=x-held.s.x;if(Math.sign(d)===-held.dir||Math.abs(d)<reach()){pull(held.s,y,Math.max(-reach(),Math.min(reach(),d)));held.t=performance.now()}else held=null}
+  else if(px!==null)for(const s of strings)if((px-s.x)*(x-s.x)<=0&&px!==x){const d=x-s.x,r=reach(),dir=Math.sign(x-px);
+    if(Math.abs(d)<r)held={s,dir,t:performance.now()};
+    pull(s,y,Math.abs(d)<r?d:dir*r);played()}
+  px=x;
+});
+const letGo=()=>{held=null;px=null};
+addEventListener('pointerup',e=>{held=null;if(e.pointerType!=='mouse')px=null});addEventListener('pointercancel',letGo);document.addEventListener('pointerleave',letGo);
+addEventListener('scroll',()=>held=null,{passive:true});
+function strum(){if(!still)strings.forEach((s,i)=>setTimeout(()=>pull(s,scrollY+innerHeight*.42,reach()*.8),i*85))}
+
+// Until someone plays them, a string stirs now and then to show that it can move.
+let nudges=0;const nudge=setInterval(()=>{
+  if(root.classList.contains('played')||nudges>7){clearInterval(nudge);return}
+  if(still||document.hidden||scrollY>innerHeight*.5)return;
+  pull(strings[nudges++%4],innerHeight*.62,reach()*.75);
+},3800);
+
+// Click a block of color to change it.
+const hues=['red','yellow','blue','grey'];
+addEventListener('click',e=>{if(e.target.closest('a,button'))return;const x=e.clientX,y=e.clientY+scrollY;
+  const p=planes.findLast(p=>y>p.y&&y<p.y+p.h&&x>edge(p.l,y)&&x<edge(p.r,y));if(p){const c=p.e.getAttribute('class');p.e.setAttribute('class',hues[(hues.indexOf(c)+1)%4])}});
+
+const btn=document.getElementById('theme');
+const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+if(dark())root.dataset.theme='dark';
+btn.addEventListener('click',()=>{
+  const flip=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.theme=t}catch{}};
+  if(still||!document.startViewTransition){flip();return}
+  const b=btn.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const t=document.startViewTransition(flip);
+  t.ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:560,easing:'cubic-bezier(.3,.7,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  t.finished.then(strum);
+});
+layout();document.fonts.ready.then(()=>{layout();setTimeout(strum,250)});
+new ResizeObserver(()=>{if(root.clientWidth!==W||document.body.offsetHeight!==H)layout()}).observe(document.body);
+</script>
+</body>
+</html>
