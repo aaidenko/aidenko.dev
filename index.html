@@ -16,9 +16,7 @@
 *{box-sizing:border-box;margin:0}
 html{background:var(--paper);scroll-behavior:smooth}
 body{color:var(--ink);font:400 19px/1.45 Jost,"Century Gothic",sans-serif;position:relative;overflow-x:hidden;touch-action:pan-y;text-transform:lowercase}
-#art{position:absolute;left:0;top:0;z-index:-1;display:block;overflow:hidden}
-.past #art{overflow:visible} /* only while bouncing, so it never adds to the page's length */
-.bounce{overscroll-behavior-y:none}
+#art{position:absolute;left:0;top:0;z-index:-1;display:block}
 #art .red{fill:var(--red)}#art .blue{fill:var(--blue)}#art .yellow{fill:var(--yellow)}#art .grey{fill:var(--grey)}
 #art .bar,#art .post{fill:var(--ink)}#art .string{fill:none;stroke:var(--ink)}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -32,7 +30,7 @@ a:hover{text-decoration-color:var(--red)}
 header{position:relative;height:100svh;min-height:600px;display:grid;grid-template-rows:76px 1fr}
 nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);width:80%;padding-bottom:6px} /* above the name, whose box is taller than its letters */
 nav>*{text-transform:inherit;position:relative;display:flex;align-items:center;padding:0 0 0 32px;font:500 19px/1 Jost,sans-serif;color:inherit;text-decoration:none;transition:background-color .12s,color .12s}
-nav>:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-4.5px;top:-600px;bottom:-6px;width:9px;background:var(--ink)}
+nav>:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-4.5px;top:0;bottom:-6px;width:9px;background:var(--ink)}
 nav>a:hover{background:var(--red);color:#fff}
 nav>a:nth-child(2):hover{background:var(--blue)}
 nav>a:nth-child(3):hover{background:#6a6a66}
@@ -250,7 +248,6 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const art=document.createElementNS(NS,'svg');art.id='art';art.setAttribute('aria-hidden','true');document.body.prepend(art);
 const make=(tag,cls)=>{const e=document.createElementNS(NS,tag);e.setAttribute('class',cls);art.append(e);return e};
 const N=72; // points along each vibrating string
-const PAST=600; // how far the painting carries on beyond the top and bottom of the page
 let W=0,H=0,phone=false,planes=[],bars=[];
 // Thick to thin, like a cello's C, G, D and A. Thicker strings swing slower.
 const strings=[0,1,2,3].map(i=>({i,u:new Float32Array(N),v:new Float32Array(N),top:0,len:1,live:false,period:[.25,.21,.175,.145][i]}));
@@ -260,7 +257,6 @@ function layout(){
   art.setAttribute('width',W);art.setAttribute('height',H);art.replaceChildren();
   const at=phone?[.80,.862,.914,.958]:[.80,.855,.905,.95],w=phone?[7,5,3.5,2.5]:[14,10,7,4];
   const box=e=>{const p=e.parentElement;return{l:+e.dataset.l,r:+e.dataset.r,y:p.offsetTop+(p.offsetParent===document.body?0:p.offsetParent?.offsetTop||0)+e.offsetTop,h:e.offsetHeight}};
-  const long=b=>{if(b.y+b.h>H-2)b.h+=PAST;return b};
   // Lines beside the name follow the letters, so the blocks always fill what is left over.
   const right=id=>document.querySelector(id+' b').getBoundingClientRect().right/W;
   const end=right('#first'),air=(phone?10:Math.max(30,W*.03))/W,gap=(.8-end-air)*W>110;
@@ -270,9 +266,9 @@ function layout(){
   const hint=document.getElementById('hint'),last=document.getElementById('last');
   hint.style.cssText=`left:${posts[6]*W}px;top:${last.offsetTop}px;width:${(.8-posts[6])*W}px`;
   const seen=$('.pl,.br,.vl').filter(e=>e.offsetParent);
-  planes=seen.filter(e=>e.matches('.pl')).map(e=>({...long(box(e)),e:make('path',e.dataset.c)}));
+  planes=seen.filter(e=>e.matches('.pl')).map(e=>({...box(e),e:make('path',e.dataset.c)}));
   bars=seen.filter(e=>e.matches('.br')).map(e=>({...box(e),w:+e.dataset.w*(phone?.55:1),cap:(+e.dataset.cap||0)*(phone?.55:1),e:make('path','bar')}));
-  seen.filter(e=>e.matches('.vl')).forEach(e=>{const b=long(box(e)),w=e.dataset.w*(phone?.55:1);make('path','post').setAttribute('d',`M${(e.dataset.p?posts[-e.dataset.p-1]:e.dataset.x)*W-w/2} ${b.y}h${w}v${b.h}h${-w}Z`)});
+  seen.filter(e=>e.matches('.vl')).forEach(e=>{const b=box(e),w=e.dataset.w*(phone?.55:1);make('path','post').setAttribute('d',`M${(e.dataset.p?posts[-e.dataset.p-1]:e.dataset.x)*W-w/2} ${b.y}h${w}v${b.h}h${-w}Z`)});
   strings.forEach((s,i)=>{s.x=at[i]*W;s.w=w[i];s.e=make('path','string');s.e.setAttribute('stroke-width',s.w);s.u.fill(0);s.v.fill(0);s.live=false});
   draw(true);
 }
@@ -290,7 +286,7 @@ function draw(all){
   for(const p of planes)if(all||p.hot||isLive(p.l)||isLive(p.r)){p.hot=isLive(p.l)||isLive(p.r);p.e.setAttribute('d',path([...side(p.l,p.y,p.y+p.h),...side(p.r,p.y,p.y+p.h).reverse()])+'Z')}
   for(const b of bars)if(all||b.hot||isLive(b.l)||isLive(b.r)){b.hot=isLive(b.l)||isLive(b.r);const x=edge(b.l,b.y)-b.cap,X=edge(b.r,b.y),y=b.y-b.w/2;b.e.setAttribute('d',`M${x} ${y}H${X}V${y+b.w}H${x}Z`)}
   for(const s of strings)if(all||s.live||s.hot){s.hot=s.live;
-    const p=[[s.x,-PAST]];if(s.live)for(let k=0;k<N;k++)p.push([s.x+s.u[k],s.top+s.len*k/(N-1)]);p.push([s.x,H+PAST]);s.e.setAttribute('d',path(p))}
+    const p=[[s.x,0]];if(s.live)for(let k=0;k<N;k++)p.push([s.x+s.u[k],s.top+s.len*k/(N-1)]);p.push([s.x,H]);s.e.setAttribute('d',path(p))}
 }
 
 // Vibration: the wave equation, stepped along each string with both ends held.
@@ -340,33 +336,6 @@ let nudges=0;const nudge=setInterval(()=>{
 const hues=['red','yellow','blue','grey'];
 addEventListener('click',e=>{if(e.target.closest('a,button'))return;const x=e.clientX,y=e.clientY+scrollY;
   const p=planes.findLast(p=>y>p.y&&y<p.y+p.h&&x>edge(p.l,y)&&x<edge(p.r,y));if(p){const c=p.e.getAttribute('class');p.e.setAttribute('class',hues[(hues.indexOf(c)+1)%4])}});
-
-// Scrolling past either end: Apple's own bounce shows blank page, so this one moves the
-// painting instead. Ordinary scrolling is left alone.
-if(!still&&/Mac|iPhone|iPad/.test(navigator.platform)){
-  root.classList.add('bounce');
-  let at=0,speed=0,going=false,then=0,finger=null,start=0,lastY=scrollY,lastT=0,rate=0;
-  const end=()=>H-innerHeight,top=()=>scrollY<=0,bottom=()=>scrollY>=end()-1;
-  const place=()=>{root.classList.toggle('past',!!at);document.body.style.transform=at?`translateY(${at.toFixed(2)}px)`:''};
-  const spring=now=>{
-    let left=Math.min(.05,(now-then)/1000);then=now;
-    while(left>0){const h=Math.min(left,.004);left-=h;speed+=(-170*at-26*speed)*h;at=Math.max(-150,Math.min(150,at+speed*h))}
-    if(Math.abs(at)<.3&&Math.abs(speed)<4){at=speed=0;going=false}
-    place();if(going)requestAnimationFrame(spring)};
-  const go=()=>{if(!going){going=true;then=performance.now();requestAnimationFrame(spring)}};
-  const push=d=>{speed-=d*8/(1+Math.abs(at)/60);go()};
-  addEventListener('wheel',e=>{if(e.ctrlKey)return;const d=e.deltaY*(e.deltaMode===1?16:1);
-    if((d<0&&top())||(d>0&&bottom()))push(Math.max(-90,Math.min(90,d)))},{passive:true});
-  // Fingers: follow the drag with some resistance, then spring back.
-  addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0].clientY:null;start=null},{passive:true});
-  addEventListener('touchmove',e=>{if(finger===null)return;const y=e.touches[0].clientY,d=y-finger;
-    if(start===null){if((d>0&&top())||(d<0&&bottom()))start=y;else{finger=y;return}}
-    const pull=y-start;if((top()&&pull>0)||(bottom()&&pull<0)){going=false;speed=0;at=pull*150/(Math.abs(pull)+260);place()}},{passive:true});
-  const lift=()=>{finger=null;if(at)go()};addEventListener('touchend',lift);addEventListener('touchcancel',lift);
-  // A flick that runs into the end keeps a little of its speed.
-  addEventListener('scroll',()=>{const now=performance.now();if(navigator.maxTouchPoints&&finger===null&&now-lastT<80&&Math.abs(rate)>.3&&(top()||bottom())&&!going){speed=-Math.max(-3,Math.min(3,rate))*420;go()}
-    rate=(scrollY-lastY)/Math.max(1,now-lastT);lastY=scrollY;lastT=now},{passive:true});
-}
 
 const btn=document.getElementById('theme');
 const dark=()=>root.dataset.theme==='dark';
