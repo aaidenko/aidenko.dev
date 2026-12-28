@@ -14,7 +14,8 @@
 :root{color-scheme:light;--paper:#f7f7f5;--ink:#111;--soft:#55554f;--red:#dd2a1b;--blue:#1149ab;--yellow:#f8c800;--grey:#dededa}
 :root[data-theme=dark]{color-scheme:dark;--paper:#121212;--ink:#efefec;--soft:#a9a9a3;--red:#e63a2a;--blue:#2459cc;--yellow:#f3c300;--grey:#2a2a2a}
 *{box-sizing:border-box;margin:0}
-html{background:var(--paper);scroll-behavior:smooth;overscroll-behavior-y:none} /* stops firmly at both ends, no bounce */
+html{background:var(--paper);scroll-behavior:smooth}
+@media(hover:hover) and (pointer:fine){html{overscroll-behavior-y:none}} /* computers stop firmly at both ends; phones keep pull to refresh */
 body{color:var(--ink);font:400 19px/1.45 Jost,"Century Gothic",sans-serif;position:relative;overflow-x:hidden;touch-action:pan-y;text-transform:lowercase}
 #art{position:absolute;left:0;top:0;z-index:-1;display:block}
 #art .red{fill:var(--red)}#art .blue{fill:var(--blue)}#art .yellow{fill:var(--yellow)}#art .grey{fill:var(--grey)}
