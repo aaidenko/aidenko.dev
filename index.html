@@ -54,6 +54,7 @@ h2{font-size:clamp(24px,2.9vw,48px);font-weight:500;line-height:1;letter-spacing
 h3{font-size:27px;font-weight:500;line-height:1.15}
 .item+.item{margin-top:44px}
 .item p{margin-top:8px;text-wrap:pretty}
+.item .commit{color:var(--soft);font-size:17px;line-height:1.35;margin-top:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .item .by{color:var(--soft);margin-top:2px}
 .row>.when{padding-top:5px;margin:0;color:var(--soft);line-height:1.25;font-size:17px;text-wrap:balance}
 .hi{font-size:clamp(34px,4vw,64px);font-weight:500;line-height:1;letter-spacing:-.02em;margin-bottom:26px}
@@ -178,20 +179,17 @@ h3{font-size:27px;font-weight:500;line-height:1.15}
 
 <section id="projects" class="band">
   <i class="br" data-l="-1" data-r="4" data-w="10" style="top:0"></i>
-  <div class="row item"><h2>projects</h2>
-    <div><h3>Terragent</h3><p>A team of AI agents that plan, read satellite imagery and check each other’s work. It watches public data feeds, scores leads and automates outreach.</p></div>
-    <p class="when">2026<br>Best Overall, SpaceXSI Grok Bot Hackathon</p></div>
-  <div class="row item"><span></span>
-    <div><h3>Continual learning for low-resource language OCR</h3><p>Teaching a text-reading model new character styles without it forgetting the old ones.</p></div>
-    <p class="when">2025<br>Sole author</p></div>
-  <div class="row item"><span></span>
-    <div><h3>SilverLine</h3><p>An Android app that helps seniors learn and get through self-service kiosks.</p></div>
-    <p class="when">2025<br>100+ downloads</p></div>
-  <i class="pl" data-l="1" data-r="4" data-c="red" style="top:40%;height:24%"></i>
-  <i class="br" data-l="0" data-r="4" data-w="9" style="top:40%"></i>
-  <i class="br" data-l="0" data-r="4" data-w="9" style="top:64%"></i>
-  <i class="pl d" data-l="-1" data-r="-2" data-c="blue" style="top:66%;height:34%"></i>
-  <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:66%"></i>
+  <div class="row item" data-repo="world-from-biased-speakers"><h2>current projects</h2>
+    <div><h3><a href="https://github.com/aaidenko/world-from-biased-speakers">Can a language model be a world model if everyone it learns from is wrong?</a></h3><p>Training small language models on a made-up world described only by biased speakers, then testing whether they learned what it’s really like.</p></div>
+    <p class="when">In progress</p></div>
+  <div class="row item" data-repo="failure-foresight"><span></span>
+    <div><h3><a href="https://github.com/aaidenko/failure-foresight">Which warning system notices a robot’s grasp failing first?</a></h3><p>Comparing simple checks, failure predictors and small world models on a simulated robot arm, all tuned to about the same false-alarm rate.</p></div>
+    <p class="when">In progress</p></div>
+  <i class="pl" data-l="1" data-r="3" data-c="yellow" style="top:34%;height:36%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:34%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:70%"></i>
+  <i class="pl d" data-l="-1" data-r="-2" data-c="blue" style="top:62%;height:38%"></i>
+  <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:62%"></i>
   <i class="pl m" data-l="-2" data-r="0" data-c="blue" style="bottom:0;height:96px"></i>
   <i class="br m" data-l="-1" data-r="0" data-w="9" style="bottom:96px"></i>
   <i class="vl m" data-x="0.2" data-w="9" style="bottom:0;height:96px"></i>
@@ -199,11 +197,28 @@ h3{font-size:27px;font-weight:500;line-height:1.15}
   <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
 </section>
 
-<section id="paper">
-  <i class="br" data-l="-1" data-r="4" data-w="7" style="top:0"></i>
-  <div class="row item"><h2>paper</h2>
+<section id="past" class="band">
+  <i class="br" data-l="-1" data-r="4" data-w="10" style="top:0"></i>
+  <div class="row item"><h2>past projects</h2>
     <div><h3><a href="https://doi.org/10.1142/9789819824755_0009">Abstention and Threshold Identification for Uncertainty Management in Clinical Decision Tools</a></h3><p>A case study using human-in-the-loop pediatric autism classifiers. First author, with Kline, Dunlap, Surabhi, Azizian, Washington and Wall.</p></div>
     <p class="when">2026<br>Pacific Symposium on Biocomputing</p></div>
+  <div class="row item"><span></span>
+    <div><h3>Terragent</h3><p>A team of AI agents that watch live flood and wildfire data, read satellite imagery of the area, and draft outreach for a person to approve.</p></div>
+    <p class="when">2026<br>Best Overall, SpaceXSI Grok Bot Hackathon</p></div>
+  <div class="row item"><span></span>
+    <div><h3>Continual learning for low-resource language OCR</h3><p>Studying how a text-reading model learns new character styles, and how much it forgets of the old ones.</p></div>
+    <p class="when">2025<br>Sole author</p></div>
+  <div class="row item"><span></span>
+    <div><h3>SilverLine</h3><p>An Android app that helps seniors learn and get through self-service kiosks.</p></div>
+    <p class="when">2025<br>100+ downloads</p></div>
+  <i class="pl" data-l="1" data-r="4" data-c="red" style="top:40%;height:24%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:40%"></i>
+  <i class="br" data-l="0" data-r="4" data-w="9" style="top:64%"></i>
+  <i class="pl d" data-l="-1" data-r="-2" data-c="yellow" style="top:66%;height:34%"></i>
+  <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:66%"></i>
+  <i class="pl m" data-l="-2" data-r="0" data-c="red" style="bottom:0;height:96px"></i>
+  <i class="br m" data-l="-1" data-r="0" data-w="9" style="bottom:96px"></i>
+  <i class="vl m" data-x="0.2" data-w="9" style="bottom:0;height:96px"></i>
   <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
   <i class="vl d" data-x="0.6" data-w="6" style="top:0;height:100%"></i>
 </section>
@@ -225,7 +240,7 @@ h3{font-size:27px;font-weight:500;line-height:1.15}
   <i class="br d" data-l="-3" data-r="0" data-w="9" style="top:55%"></i>
   <i class="pl d" data-l="-1" data-r="-2" data-c="grey" style="top:55%;height:45%"></i>
   <i class="br d" data-l="-1" data-r="-2" data-w="9" style="top:55%"></i>
-  <i class="pl m" data-l="-1" data-r="-2" data-c="red" style="bottom:0;height:96px"></i>
+  <i class="pl m" data-l="-1" data-r="-2" data-c="blue" style="bottom:0;height:96px"></i>
   <i class="br m" data-l="-1" data-r="0" data-w="9" style="bottom:96px"></i>
   <i class="vl m" data-x="0.2" data-w="9" style="bottom:0;height:96px"></i>
   <i class="vl d" data-x="0.2" data-w="9" style="top:0;height:100%"></i>
@@ -337,6 +352,21 @@ let nudges=0;const nudge=setInterval(()=>{
 const hues=['red','yellow','blue','grey'];
 addEventListener('click',e=>{if(e.target.closest('a,button'))return;const x=e.clientX,y=e.clientY+scrollY;
   const p=planes.findLast(p=>y>p.y&&y<p.y+p.h&&x>edge(p.l,y)&&x<edge(p.r,y));if(p){const c=p.e.getAttribute('class');p.e.setAttribute('class',hues[(hues.indexOf(c)+1)%4])}});
+
+// Current projects: add each repo's latest commit. If GitHub doesn't answer, they simply stay as written.
+const ago=t=>{const m=(Date.now()-new Date(t))/6e4,f=new Intl.RelativeTimeFormat('en',{numeric:'auto'});
+  return m<60?'just now':m<1440?f.format(-Math.floor(m/60),'hour'):m<43200?f.format(-Math.floor(m/1440),'day'):f.format(-Math.floor(m/43200),'month')};
+$('[data-repo]').forEach(async row=>{
+  const repo=row.dataset.repo,key='commit:'+repo;let c;
+  try{c=JSON.parse(localStorage[key]);if(Date.now()-c.at>6e5)c=null}catch{}
+  if(!c)try{
+    const r=await fetch(`https://api.github.com/repos/aaidenko/${repo}/commits?per_page=1`);if(!r.ok)return;
+    const [x]=await r.json();c={at:Date.now(),date:x.commit.author.date,text:x.commit.message.split('\n')[0]};
+    try{localStorage[key]=JSON.stringify(c)}catch{}
+  }catch{return}
+  const p=document.createElement('p');p.className='commit';p.textContent='Latest commit: '+c.text;row.children[1].append(p);
+  row.querySelector('.when').textContent='Updated '+ago(c.date);
+});
 
 const btn=document.getElementById('theme');
 const dark=()=>root.dataset.theme==='dark';
